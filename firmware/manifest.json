@@ -88,8 +88,7 @@
           "file": "firmware/lt1/firmware-lt1_lfxo-2.7.26.54e0d8d.uf2",
           "notes": "Official Keepteen LT1 build tuned for boards populated with external 32.768 kHz LFXO crystal."
         }
-      ],
-      "repoUrl": "https://github.com/WangPaoPaoLab/LT1-Meshtastic"
+      ]
     },
     {
       "id": "d5u",
@@ -144,12 +143,12 @@
       "protocol": "meshmini-guide",
       "protocolLabel": "WebSerial · ESP32-C3",
       "image": "assets/mini-line.png",
-      "description": "Ultra-compact pocket mesh transceiver built around the HT-CT62 (ESP32-C3 + SX1262) module. Designed for everyday off-grid carry with lanyard mount and 22 dBm LoRa output.",
+      "description": "Ultra-compact pocket mesh transceiver built around the HT-CT62 (ESP32-C3 + SX1262) module with 45° ribbed grip enclosure, internal antenna, lanyard cutout, and direct USB-C male plug.",
       "specs": [
         { "label": "Module", "value": "HT-CT62 (ESP32-C3)" },
         { "label": "Radio", "value": "SX1262 · 22 dBm LoRa" },
         { "label": "Wireless", "value": "BLE 5.0 · Wi-Fi" },
-        { "label": "Interface", "value": "USB-C · Compact Stubby Antenna" }
+        { "label": "Interface", "value": "Direct USB-C Plug · Internal Antenna" }
       ],
       "steps": [
         {
@@ -184,18 +183,18 @@
       "chip": "USB LoRa Dongle · meshtasticd",
       "protocol": "desktop-package",
       "protocolLabel": "Desktop Installer",
-      "image": "assets/nrf-line.svg",
+      "image": "assets/lt8-line.png",
       "description": "Turn any Windows 10/11 PC into a native Meshtastic LoRa station with zero soldering. Includes signed USB driver, pre-configured meshtasticd daemon, and desktop client.",
       "specs": [
         { "label": "Platform", "value": "Windows 10 / 11 (x64)" },
         { "label": "Runtime", "value": "Native meshtasticd + Desktop" },
         { "label": "Setup", "value": "3-Step Guided Installer" },
-        { "label": "Interface", "value": "Plug-and-Play USB-A / C" }
+        { "label": "Interface", "value": "Plug-and-Play USB-A · SMA Antenna" }
       ],
       "steps": [
         {
           "title": "Download Official Package",
-          "text": "Get the complete Plug-and-Play Meshtastic USB Dongle package from the official repository below."
+          "text": "Request or download the official Keepteen LT8 Windows driver & meshtasticd installer package."
         },
         {
           "title": "Run 1-2-3 Setup Scripts",
@@ -204,9 +203,14 @@
       ],
       "externalFlashers": [
         {
-          "label": "Get LT8 Windows Package",
-          "url": "https://github.com/WangPaoPaoLab/meshtastic-usb-dongle",
+          "label": "Contact Keepteen Support for LT8 Package",
+          "url": "mailto:info@keepteen.com?subject=Keepteen%20LT8%20Windows%20Package",
           "primary": true
+        },
+        {
+          "label": "Visit Keepteen Official Store",
+          "url": "https://www.keepteen.com/",
+          "primary": false
         }
       ],
       "firmwares": []

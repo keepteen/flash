@@ -19,10 +19,11 @@
       --text: #1d1d1f;
       --text-secondary: #6e6e73;
       --text-tertiary: #86868b;
-      --blue: #0071e3;
-      --blue-hover: #0077ed;
-      --blue-soft: rgba(0, 113, 227, 0.09);
+      --blue: #1d1d1f;
+      --blue-hover: #333336;
+      --blue-soft: rgba(245, 130, 32, 0.10);
       --orange: #f58220;
+      --orange-deep: #d9690c;
       --orange-soft: rgba(245, 130, 32, 0.12);
       --green: #1d9a48;
       --green-soft: rgba(29, 154, 72, 0.1);
@@ -225,7 +226,7 @@
     .device-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-hover);
-      border-color: rgba(0, 113, 227, 0.25);
+      border-color: rgba(245, 130, 32, 0.35);
     }
     .card-top {
       display: flex;
@@ -293,7 +294,7 @@
       border-top: 1px solid var(--border);
       font-size: 14px;
       font-weight: 600;
-      color: var(--blue);
+      color: var(--orange-deep);
     }
     .card-cta span.arrow {
       transition: transform 0.25s var(--ease);
@@ -317,7 +318,7 @@
       gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--blue);
+      color: var(--text);
       font-size: 14px;
       font-weight: 600;
       padding: 8px 16px;
@@ -327,8 +328,9 @@
       transition: all 0.2s var(--ease);
     }
     .back-btn:hover {
-      background: var(--blue-soft);
-      border-color: rgba(0, 113, 227, 0.2);
+      background: var(--orange-soft);
+      color: var(--orange-deep);
+      border-color: rgba(245, 130, 32, 0.3);
     }
     .studio-meta {
       display: flex;
@@ -490,15 +492,15 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     select:focus, .file-input:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.16);
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.18);
     }
     .fw-note-box {
       margin-top: 10px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: var(--blue-soft);
-      color: #0b4a8b;
+      background: var(--orange-soft);
+      color: #8a4105;
       font-size: 13px;
       line-height: 1.5;
     }
@@ -527,13 +529,13 @@
       transition: all 0.22s var(--ease);
     }
     .btn-primary {
-      background: var(--blue);
+      background: var(--text);
       color: #fff;
     }
     .btn-primary:hover:not(:disabled) {
-      background: var(--blue-hover);
+      background: var(--orange);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+      box-shadow: 0 6px 18px rgba(245, 130, 32, 0.30);
     }
     .btn-primary:disabled {
       opacity: 0.42;
@@ -572,7 +574,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #0071e3, #34c759);
+      background: linear-gradient(90deg, #f58220, #34c759);
       border-radius: 999px;
       transition: width 0.15s linear;
     }
@@ -746,9 +748,15 @@
   </main>
 
   <footer>
-    &copy; <span id="year"></span> Keepteen. All rights reserved. ·
-    <a href="https://www.keepteen.com" target="_blank" rel="noopener">Official Store</a> ·
-    Best experienced in Google Chrome or Microsoft Edge over HTTPS.
+    <div style="margin-bottom:6px;font-weight:600;color:#1d1d1f;">KEEPTEEN · Focus on Smart Solar IoT</div>
+    <div>
+      &copy; <span id="year"></span> Keepteen. All rights reserved. ·
+      <a href="https://www.keepteen.com" target="_blank" rel="noopener">Official Store</a> ·
+      <a href="https://www.keepteen.com/pages/FAQs-For-Solar-Panel-And-Solar-Wifi-Router-11814795.html" target="_blank" rel="noopener">FAQ</a> ·
+      <a href="https://www.keepteen.com/pages/Contact-Us-11814989.html" target="_blank" rel="noopener">Contact Us</a> ·
+      <a href="mailto:info@keepteen.com">info@keepteen.com</a>
+    </div>
+    <div style="margin-top:6px;">Best experienced in Google Chrome or Microsoft Edge over HTTPS.</div>
   </footer>
 
   <script type="module">
@@ -807,7 +815,7 @@
             <span class="pill-proto">${p.protocolLabel}</span>
           </div>
           <div class="card-visual">
-            <img src="${p.image}?v=6" alt="${p.name}" loading="lazy" />
+            <img src="${p.image}?v=7" alt="${p.name}" loading="lazy" />
           </div>
           <h3 class="card-name">${p.name}</h3>
           <p class="card-sub">${p.subtitle}</p>
@@ -844,7 +852,7 @@
 
       $("studio-chip").textContent = p.chip;
       $("studio-proto").textContent = p.protocolLabel;
-      $("studio-img").src = `${p.image}?v=6`;
+      $("studio-img").src = `${p.image}?v=7`;
       $("studio-img").alt = p.name;
       $("studio-title").textContent = p.name;
       $("studio-desc").textContent = p.description;
