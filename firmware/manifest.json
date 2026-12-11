@@ -1,0 +1,43 @@
+{
+  "products": [
+    {
+      "id": "d5u",
+      "name": "Keepteen D5U (D5L Gen 2)",
+      "chip": "AI8H2K32U (STC8H USB-HID)",
+      "protocol": "stc8-webhid",
+      "description": "Type-C native USB flashable battery controller with external 32.768 kHz RTC and ultra-low 92 µA standby power.",
+      "enterBootloader": {
+        "normal": "Connect the Type-C cable to your computer, then press and hold SW3 for 2 seconds until all 4 LEDs blink 3 times rapidly. Release SW3 — the device will appear as \"STC USB Writer (HID1)\".",
+        "recovery": "Disconnect battery power, press and hold SW3, then plug in the Type-C cable to enter factory ROM USB download mode."
+      },
+      "ispNotes": [
+        "MCU Model: AI8H2K32U",
+        "IRC Frequency: 6.000 MHz (dynamic trim)",
+        "UNCHECK \"Enable Low-Voltage Reset (LVD)\" to maintain 92 µA deep-sleep current",
+        "CHECK \"Use Reset Pin as I/O\" & UNCHECK \"Erase User EEPROM on next download\""
+      ],
+      "firmwares": [
+        {
+          "version": "V1.2",
+          "date": "2026-12-10",
+          "latest": true,
+          "file": "firmware/d5u/D5U_V1.2_20261210.hex",
+          "notes": "External 32.768 kHz RTC calibration (±1.73s/24h), 92 µA ultra-low standby, NTC charge/discharge protection, and SW3 2s hold battery-in USB upgrade."
+        }
+      ]
+    },
+    {
+      "id": "meshtastic",
+      "name": "Keepteen Meshtastic Series",
+      "chip": "LoRa / Meshtastic Hardware",
+      "protocol": "coming-soon",
+      "description": "Official Meshtastic firmware packages for Keepteen LoRa devices. Coming soon.",
+      "enterBootloader": {
+        "normal": "Connect your Keepteen LoRa device via USB-C and select the serial port when prompted.",
+        "recovery": "Hold the BOOT button while pressing RESET or plugging in USB-C."
+      },
+      "ispNotes": [],
+      "firmwares": []
+    }
+  ]
+}

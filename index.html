@@ -3,160 +3,622 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keepteen Firmware Flasher</title>
+  <title>Keepteen Official Firmware Flasher</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #070d19;
+      --surface: #101827;
+      --surface-2: #172235;
+      --border: #25334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
+      --accent-strong: #0284c7;
       --ok: #22c55e;
       --warn: #f59e0b;
+      --err: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 52%);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .container {
-      width: 100%;
-      max-width: 720px;
-      background: rgba(17, 24, 39, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: 28px;
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      justify-content: space-between;
       gap: 16px;
       margin-bottom: 24px;
     }
-    .card {
-      background: rgba(31, 41, 55, 0.5);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .card h2 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-    .tag {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .status {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
+      gap: 12px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: rgba(31, 41, 55, 0.7);
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .brand h1 { font-size: 22px; font-weight: 700; }
+    .brand p { font-size: 13px; color: var(--muted); }
+    .env-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
       border: 1px solid var(--border);
-      font-size: 13px;
       color: var(--muted);
     }
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--warn);
-      flex-shrink: 0;
     }
     .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--err); }
+
+    /* 产品选择标签栏 */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--text); }
+    .tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(16, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chip-tag {
+      font-size: 12px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* 引导步骤 */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .step-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-box h3 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .step-box p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 固件选择与按钮区 */
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    select, input[type="file"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .fw-notes {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(56, 189, 248, 0.07);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    /* 进度条 */
+    .progress-wrap {
+      margin-top: 18px;
+      display: none;
+    }
+    .progress-wrap.visible { display: block; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.15s linear;
+    }
+
+    /* 终端日志 */
+    .console {
+      background: #050912;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      height: 180px;
+      overflow-y: auto;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    .log-ok { color: #4ade80; }
+    .log-err { color: #f87171; }
+    .log-warn { color: #fbbf24; }
+
+    /* 离线工具折叠指引 */
+    details {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .isp-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .isp-list li { margin-bottom: 4px; }
+
     footer {
-      margin-top: 24px;
       text-align: center;
+      margin-top: 28px;
       font-size: 12px;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">Keepteen Official Tool</span>
-    <h1>Keepteen Online Firmware Flasher</h1>
-    <p class="subtitle">
-      Flash official firmware directly from your browser via USB WebSerial — no driver or desktop software installation required.
-    </p>
-
-    <section class="grid">
-      <div class="card">
-        <h2>STC MCU Firmware</h2>
-        <p>Online firmware update tool for Keepteen STC-based hardware modules.</p>
-        <span class="tag">Firmware package ready to deploy</span>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">K</div>
+        <div>
+          <h1>Keepteen Firmware Flasher</h1>
+          <p>Official Browser-Based USB Firmware Update Center</p>
+        </div>
       </div>
-      <div class="card">
-        <h2>Meshtastic Firmware</h2>
-        <p>Official Meshtastic firmware flasher for Keepteen LoRa devices.</p>
-        <span class="tag">Firmware package ready to deploy</span>
+      <div class="env-pill" id="env-pill">
+        <span class="dot" id="env-dot"></span>
+        <span id="env-text">Checking WebHID...</span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="product-tabs"></nav>
+
+    <section class="card" id="product-panel">
+      <div class="card-title">
+        <span id="product-name">Loading...</span>
+        <span class="chip-tag" id="product-chip"></span>
+      </div>
+      <p class="desc" id="product-desc"></p>
+
+      <div class="steps">
+        <div class="step-box">
+          <h3>Step 1 · Enter USB Download Mode</h3>
+          <p id="boot-normal"></p>
+        </div>
+        <div class="step-box">
+          <h3>Recovery / First-Time Flash</h3>
+          <p id="boot-recovery"></p>
+        </div>
       </div>
     </section>
 
-    <div class="status" id="serial-status">
-      <span class="dot" id="serial-dot"></span>
-      <span id="serial-text">Checking browser WebSerial support...</span>
-    </div>
+    <section class="card" id="flash-panel">
+      <div class="card-title">
+        <span>Step 2 · Select Firmware & Flash</span>
+        <span class="chip-tag">Factory Option Bytes Preserved</span>
+      </div>
+
+      <div class="field">
+        <label for="fw-select">Official Firmware Version</label>
+        <select id="fw-select"></select>
+        <div class="fw-notes" id="fw-notes"></div>
+      </div>
+
+      <div class="field">
+        <label for="custom-file">Or Load Local Firmware File (.hex / .bin)</label>
+        <input type="file" id="custom-file" accept=".hex,.bin" />
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-flash">
+          Connect & Flash via USB (WebHID)
+        </button>
+        <a class="btn btn-secondary" id="btn-download" download>
+          Download .hex Firmware
+        </a>
+      </div>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-head">
+          <span id="progress-label">Flashing firmware...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <details id="isp-details">
+        <summary>Factory / Offline Flashing Reference (AIapp-ISP Settings)</summary>
+        <ul class="isp-list" id="isp-list"></ul>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Flashing Console</span>
+        <button class="chip-tag" id="btn-clear-log" style="cursor:pointer;">Clear Log</button>
+      </div>
+      <div class="console" id="console"></div>
+    </section>
 
     <footer>
-      &copy; <span id="year"></span> Keepteen. All rights reserved.
+      &copy; <span id="year"></span> Keepteen. All rights reserved. · Best viewed in Chrome or Edge over HTTPS.
     </footer>
-  </main>
+  </div>
 
-  <script>
-    // 自动填充年份与检测浏览器 WebSerial 支持状态
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const dot = document.getElementById("serial-dot");
-    const text = document.getElementById("serial-text");
+  <script type="module">
+    import { Stc8WebHidFlasher, parseIntelHex } from "./js/stc8-webhid.js";
 
-    if ("serial" in navigator) {
-      dot.classList.add("ok");
-      text.textContent = "WebSerial API is supported by your browser. Ready for USB flashing.";
-    } else {
-      text.textContent = "WebSerial API is not supported in this browser. Please use Google Chrome or Microsoft Edge over HTTPS.";
+    const $ = (id) => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
+
+    let manifest = { products: [] };
+    let currentProduct = null;
+    let customFileBytes = null;
+    let customFileName = "";
+    let isFlashing = false;
+
+    /** 输出带时间戳的控制台日志 */
+    function log(msg, level = "info") {
+      const box = $("console");
+      const line = document.createElement("div");
+      const time = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      line.textContent = `[${time}] ${msg}`;
+      if (level === "ok") line.className = "log-ok";
+      if (level === "err") line.className = "log-err";
+      if (level === "warn") line.className = "log-warn";
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
     }
+
+    $("btn-clear-log").addEventListener("click", () => {
+      $("console").innerHTML = "";
+    });
+
+    /** 检测浏览器 WebHID 支持与 HTTPS 环境 */
+    function checkEnvironment() {
+      const dot = $("env-dot");
+      const text = $("env-text");
+      if (!window.isSecureContext) {
+        dot.classList.add("err");
+        text.textContent = "HTTPS Required for USB Flashing";
+        log("Warning: Browser USB access requires HTTPS (or localhost).", "warn");
+        return false;
+      }
+      if (!Stc8WebHidFlasher.isSupported()) {
+        dot.classList.add("err");
+        text.textContent = "Use Chrome / Edge for WebHID";
+        log("WebHID API is not available in this browser. Please open this page in Chrome or Edge.", "warn");
+        return false;
+      }
+      dot.classList.add("ok");
+      text.textContent = "WebHID Ready (Chrome / Edge)";
+      return true;
+    }
+
+    const webHidReady = checkEnvironment();
+
+    /** 渲染产品选择标签与面板内容 */
+    function selectProduct(productId) {
+      currentProduct = manifest.products.find((p) => p.id === productId);
+      if (!currentProduct) return;
+
+      // 更新标签高亮
+      document.querySelectorAll(".tab").forEach((el) => {
+        el.classList.toggle("active", el.dataset.id === productId);
+      });
+
+      $("product-name").textContent = currentProduct.name;
+      $("product-chip").textContent = currentProduct.chip;
+      $("product-desc").textContent = currentProduct.description;
+      $("boot-normal").textContent = currentProduct.enterBootloader.normal;
+      $("boot-recovery").textContent = currentProduct.enterBootloader.recovery;
+
+      // 渲染固件下拉列表
+      const select = $("fw-select");
+      select.innerHTML = "";
+      customFileBytes = null;
+      customFileName = "";
+      $("custom-file").value = "";
+
+      const isSupportedProtocol = currentProduct.protocol === "stc8-webhid";
+      const hasFirmwares = currentProduct.firmwares && currentProduct.firmwares.length > 0;
+
+      if (hasFirmwares) {
+        currentProduct.firmwares.forEach((fw, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `${fw.version} (${fw.date})${fw.latest ? " — Latest Official" : ""}`;
+          select.appendChild(opt);
+        });
+        updateSelectedFirmware();
+      } else {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "No official firmware published yet";
+        select.appendChild(opt);
+        $("fw-notes").textContent = "Official firmware packages for this product line will be available soon.";
+        $("btn-download").style.display = "none";
+      }
+
+      // 离线 AIapp-ISP 参数红线提示
+      const ispList = $("isp-list");
+      ispList.innerHTML = "";
+      if (currentProduct.ispNotes && currentProduct.ispNotes.length > 0) {
+        $("isp-details").style.display = "block";
+        currentProduct.ispNotes.forEach((note) => {
+          const li = document.createElement("li");
+          li.textContent = note;
+          ispList.appendChild(li);
+        });
+      } else {
+        $("isp-details").style.display = "none";
+      }
+
+      $("btn-flash").disabled = !webHidReady || !isSupportedProtocol || !hasFirmwares;
+    }
+
+    /** 刷新选中固件的说明和下载链接 */
+    function updateSelectedFirmware() {
+      const idx = $("fw-select").value;
+      if (idx === "" || !currentProduct) return;
+      const fw = currentProduct.firmwares[Number(idx)];
+      $("fw-notes").textContent = fw.notes;
+      const dl = $("btn-download");
+      dl.style.display = "inline-flex";
+      dl.href = fw.file;
+      dl.download = fw.file.split("/").pop();
+    }
+
+    $("fw-select").addEventListener("change", () => {
+      customFileBytes = null;
+      customFileName = "";
+      $("custom-file").value = "";
+      updateSelectedFirmware();
+    });
+
+    /** 处理用户选择的本地自定义 .hex / .bin 固件 */
+    $("custom-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) {
+        customFileBytes = null;
+        customFileName = "";
+        return;
+      }
+      try {
+        if (file.name.toLowerCase().endsWith(".hex")) {
+          const text = await file.text();
+          customFileBytes = parseIntelHex(text);
+        } else {
+          customFileBytes = new Uint8Array(await file.arrayBuffer());
+        }
+        customFileName = file.name;
+        log(`Loaded local firmware: ${file.name} (${customFileBytes.length} bytes)`, "ok");
+        if (webHidReady && currentProduct && currentProduct.protocol === "stc8-webhid") {
+          $("btn-flash").disabled = false;
+        }
+      } catch (err) {
+        customFileBytes = null;
+        log(`Failed to parse local file: ${err.message}`, "err");
+      }
+    });
+
+    /** 点击一键烧录按钮 */
+    $("btn-flash").addEventListener("click", async () => {
+      if (isFlashing || !currentProduct) return;
+      isFlashing = true;
+      $("btn-flash").disabled = true;
+
+      const progWrap = $("progress-wrap");
+      const progFill = $("progress-fill");
+      const progPct = $("progress-pct");
+      progWrap.classList.add("visible");
+      progFill.style.width = "0%";
+      progPct.textContent = "0%";
+
+      try {
+        let imageBytes = customFileBytes;
+        if (!imageBytes) {
+          const fw = currentProduct.firmwares[Number($("fw-select").value)];
+          log(`Fetching official firmware: ${fw.file}...`);
+          const res = await fetch(fw.file);
+          if (!res.ok) throw new Error(`HTTP ${res.status} while downloading firmware.`);
+          const hexText = await res.text();
+          imageBytes = parseIntelHex(hexText);
+          log(`Parsed ${fw.version} HEX image (${imageBytes.length} bytes).`);
+        } else {
+          log(`Using local firmware: ${customFileName} (${imageBytes.length} bytes).`);
+        }
+
+        const flasher = new Stc8WebHidFlasher(log, (pct) => {
+          progFill.style.width = `${pct}%`;
+          progPct.textContent = `${pct}%`;
+        });
+
+        await flasher.flashFirmware(imageBytes);
+      } catch (err) {
+        log(`Error: ${err.message}`, "err");
+      } finally {
+        isFlashing = false;
+        $("btn-flash").disabled = !webHidReady;
+      }
+    });
+
+    /** 启动初始化：加载固件清单 */
+    async function init() {
+      try {
+        const res = await fetch("./firmware/manifest.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        manifest = await res.json();
+
+        const tabs = $("product-tabs");
+        tabs.innerHTML = "";
+        manifest.products.forEach((p) => {
+          const btn = document.createElement("button");
+          btn.className = "tab";
+          btn.dataset.id = p.id;
+          btn.textContent = p.name;
+          btn.addEventListener("click", () => selectProduct(p.id));
+          tabs.appendChild(btn);
+        });
+
+        if (manifest.products.length > 0) {
+          selectProduct(manifest.products[0].id);
+        }
+        log("Keepteen Firmware Flasher ready. Put your device in USB download mode and click Connect & Flash.");
+      } catch (err) {
+        log(`Failed to load firmware manifest: ${err.message}`, "err");
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
