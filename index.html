@@ -559,7 +559,9 @@
       const progWrap = $("progress-wrap");
       const progFill = $("progress-fill");
       const progPct = $("progress-pct");
+      const progLabel = $("progress-label");
       progWrap.classList.add("visible");
+      progLabel.textContent = "Flashing firmware...";
       progFill.style.width = "0%";
       progPct.textContent = "0%";
 
@@ -583,7 +585,9 @@
         });
 
         await flasher.flashFirmware(imageBytes);
+        progLabel.textContent = "Flash complete! Device rebooted.";
       } catch (err) {
+        progLabel.textContent = "Flashing failed";
         log(`Error: ${err.message}`, "err");
       } finally {
         isFlashing = false;

@@ -31,7 +31,8 @@ const KNOWN_DEVICES = {
   0xf784: { name: "STC8H8K64U", flashSize: 65024 },
   0xf785: { name: "STC8H8K48U", flashSize: 49152 },
   0xf7b2: { name: "AI8H2K32U", flashSize: 32768 },
-  0xf7b1: { name: "AI8H2K16U", flashSize: 16384 }
+  0xf7b1: { name: "AI8H2K16U", flashSize: 16384 },
+  0x78a3: { name: "AI8H2K32U", flashSize: 32768 }
 };
 
 /**
