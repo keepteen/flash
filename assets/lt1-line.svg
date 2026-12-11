@@ -1,56 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="KEEPTEEN LT1 technical line drawing">
-  <defs>
-    <filter id="glow-lt1" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.6"/>
-    </filter>
-  </defs>
-  <!-- Main Device Shell -->
-  <g fill="#13161d" stroke="#8ba5c4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Top LoRa Antenna -->
-    <rect x="220" y="30" width="50" height="190" rx="10" fill="#0d1017"/>
-    <line x1="220" y1="75" x2="270" y2="75" stroke="#8ba5c4" stroke-width="3"/>
-    <line x1="220" y1="120" x2="270" y2="120" stroke="#8ba5c4" stroke-width="3"/>
-
-    <!-- GPS Patch Antenna (Right) -->
-    <rect x="490" y="80" width="85" height="120" rx="8" fill="#0d1017"/>
-    <rect x="505" y="95" width="55" height="90" rx="4" fill="#07090e" stroke="#8ba5c4" stroke-width="2"/>
-    <circle cx="532" cy="140" r="10" fill="#3b82f6"/>
-
-    <!-- Enclosure Body -->
-    <rect x="170" y="210" width="460" height="780" rx="32" fill="#13161d" filter="url(#glow-lt1)"/>
-    <rect x="186" y="226" width="428" height="748" rx="24" fill="#161a24" stroke="#8ba5c4" stroke-width="2" stroke-dasharray="8 6"/>
-
-    <!-- OLED Screen (0.96 inch with customized corrected orientation) -->
-    <rect x="230" y="300" width="340" height="200" rx="14" fill="#080a0e" stroke="#8ba5c4" stroke-width="3"/>
-    <rect x="250" y="320" width="300" height="160" rx="6" fill="#040608" stroke="#3b82f6" stroke-width="2"/>
-    
-    <!-- OLED content showing Keepteen LT1 status -->
-    <text x="270" y="360" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="16" font-weight="bold">KEEPTEEN LT1</text>
-    <text x="270" y="390" fill="#8ba5c4" font-family="ui-monospace, monospace" font-size="13">Meshtastic v2.5.x</text>
-    <text x="270" y="415" fill="#8ba5c4" font-family="ui-monospace, monospace" font-size="13">OLED Screen: Corrected</text>
-    <text x="270" y="450" fill="#10b981" font-family="ui-monospace, monospace" font-size="12">● GPS FIX: 3D (9 sats)</text>
-
-    <!-- Mid Section ESP32 Core & Heat dissipation fins -->
-    <rect x="240" y="540" width="320" height="160" rx="12" fill="#11141c" stroke="#8ba5c4" stroke-width="2.5"/>
-    <text x="400" y="605" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="16" font-weight="bold">ESP32 Core</text>
-    <text x="400" y="635" text-anchor="middle" fill="#8ba5c4" font-family="ui-monospace, monospace" font-size="13">SX1262 LoRa + OLED Driver Fix</text>
-    <line x1="270" y1="660" x2="530" y2="660" stroke="#8ba5c4" stroke-width="2"/>
-
-    <!-- User Control Buttons -->
-    <circle cx="280" cy="770" r="32" fill="#0f1219" stroke="#8ba5c4" stroke-width="3"/>
-    <text x="280" y="830" text-anchor="middle" fill="#8ba5c4" font-family="ui-monospace, monospace" font-size="12">BOOT / USR</text>
-
-    <circle cx="520" cy="770" r="32" fill="#0f1219" stroke="#8ba5c4" stroke-width="3"/>
-    <text x="520" y="830" text-anchor="middle" fill="#8ba5c4" font-family="ui-monospace, monospace" font-size="12">RESET</text>
-
-    <!-- Center Rotary / Dial / SOS button -->
-    <circle cx="400" cy="770" r="40" fill="#0a0c10" stroke="#f43f5e" stroke-width="3"/>
-    <circle cx="400" cy="770" r="22" fill="#181d29" stroke="#8ba5c4" stroke-width="2"/>
-    <text x="400" y="845" text-anchor="middle" fill="#f43f5e" font-family="ui-monospace, monospace" font-size="11" font-weight="bold">SOS ALERT</text>
-
-    <!-- Bottom USB-C Port -->
-    <rect x="340" y="970" width="120" height="30" rx="10" fill="#06080c" stroke="#8ba5c4" stroke-width="3.5"/>
-    <line x1="365" y1="985" x2="435" y2="985" stroke="#8ba5c4" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" fill="none" stroke="#1D1D1F" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Keepteen LT1 nRF52840 LoRa Node line drawing">
+  <!-- 顶部左侧 SMA LoRa 胶棒天线 -->
+  <g stroke="#1D1D1F" stroke-width="2.2">
+    <path d="M96 106 V32 C96 25 108 25 108 32 V106"/>
+    <!-- SMA 滚花螺母底座 -->
+    <rect x="92" y="96" width="20" height="12" rx="2.5" fill="#F5F5F7"/>
+    <line x1="97" y1="96" x2="97" y2="108" stroke="#86868B" stroke-width="1.1"/>
+    <line x1="102" y1="96" x2="102" y2="108" stroke="#86868B" stroke-width="1.1"/>
+    <line x1="107" y1="96" x2="107" y2="108" stroke="#86868B" stroke-width="1.1"/>
+    <!-- 天线顶部环形装饰线 -->
+    <line x1="96" y1="48" x2="108" y2="48" stroke="#86868B" stroke-width="1.2"/>
   </g>
+
+  <!-- 顶部右侧挂绳环 -->
+  <path d="M174 108 V98 C174 92 192 92 192 98 V108" stroke="#6E6E73" stroke-width="2.2"/>
+
+  <!-- 主机身轮廓（圆润紧凑户外节点外壳） -->
+  <rect x="74" y="108" width="132" height="178" rx="20" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.6"/>
+  <!-- 内嵌面板分割线 -->
+  <rect x="84" y="118" width="112" height="158" rx="13" fill="#FBFBFD" stroke="#D2D2D7" stroke-width="1.4"/>
+
+  <!-- 0.96 英寸 OLED 显示窗 -->
+  <rect x="98" y="136" width="84" height="52" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+  <!-- 屏幕内部极简状态元素 -->
+  <line x1="108" y1="150" x2="146" y2="150" stroke="#1D1D1F" stroke-width="1.8"/>
+  <line x1="108" y1="160" x2="168" y2="160" stroke="#86868B" stroke-width="1.3"/>
+  <line x1="108" y1="170" x2="152" y2="170" stroke="#86868B" stroke-width="1.3"/>
+  <circle cx="170" cy="149" r="3" fill="#0071E3" stroke="none"/>
+
+  <!-- 机身中部极简型号标识 -->
+  <text x="140" y="210" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6E6E73" stroke="none">LT1 · nRF52</text>
+
+  <!-- 双功能物理按键（USER / RESET） -->
+  <circle cx="116" cy="242" r="12" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+  <circle cx="116" cy="242" r="4" fill="#F58220" stroke="none"/>
+  <circle cx="164" cy="242" r="10" fill="#FFFFFF" stroke="#6E6E73" stroke-width="1.8"/>
+
+  <!-- 侧边按键轮廓 -->
+  <rect x="69" y="152" width="5" height="22" rx="2" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.6"/>
+  <rect x="69" y="184" width="5" height="16" rx="2" fill="#FFFFFF" stroke="#6E6E73" stroke-width="1.6"/>
+
+  <!-- 底部 USB-C 接口 -->
+  <rect x="122" y="286" width="36" height="9" rx="4" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2"/>
+  <line x1="130" y1="290.5" x2="150" y2="290.5" stroke="#86868B" stroke-width="1.3"/>
 </svg>
