@@ -1,52 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke="#1D1D1F" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Keepteen D5U / D5L Solar Power System line drawing">
-  <!-- 顶部双 LoRa / 2.4G 可折叠胶棒天线（还原官网 D5 + ANTENNA 真实造型） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" fill="none" stroke="#1D1D1F" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Keepteen D5U / D5L Solar Power System line drawing">
+  <!-- 顶部双垂直 LoRa / 2.4G 胶棒天线（端正对称） -->
   <g stroke="#1D1D1F" stroke-width="2.2">
     <!-- 左天线 -->
-    <path d="M132 118 L152 34 C153 29 159 29 160 34 L144 118"/>
-    <rect x="131" y="108" width="13" height="10" rx="2" fill="#F5F5F7"/>
-    <line x1="133" y1="112" x2="142" y2="112" stroke="#86868B" stroke-width="1.2"/>
+    <path d="M116 122 L119 28 C119 23 125 23 125 28 L128 122"/>
+    <rect x="114" y="110" width="16" height="12" rx="2.5" fill="#F5F5F7"/>
+    <line x1="117" y1="114" x2="127" y2="114" stroke="#86868B" stroke-width="1.2"/>
+    <line x1="117" y1="118" x2="127" y2="118" stroke="#86868B" stroke-width="1.2"/>
+
     <!-- 右天线 -->
-    <path d="M168 118 L194 26 C195 21 201 21 202 26 L180 118"/>
-    <rect x="167" y="108" width="13" height="10" rx="2" fill="#F5F5F7"/>
-    <line x1="169" y1="112" x2="178" y2="112" stroke="#86868B" stroke-width="1.2"/>
+    <path d="M172 122 L175 28 C175 23 181 23 181 28 L184 122"/>
+    <rect x="170" y="110" width="16" height="12" rx="2.5" fill="#F5F5F7"/>
+    <line x1="173" y1="114" x2="183" y2="114" stroke="#86868B" stroke-width="1.2"/>
+    <line x1="173" y1="118" x2="183" y2="118" stroke="#86868B" stroke-width="1.2"/>
   </g>
 
-  <!-- 右侧 L 型壁挂支架（还原官网实物壁挂结构） -->
-  <path d="M224 226 H252 C260 226 264 222 264 214 V178 C264 170 268 166 276 166 H286" stroke="#6E6E73" stroke-width="3.2"/>
-  <circle cx="286" cy="166" r="3" fill="#6E6E73" stroke="none"/>
-
-  <!-- D5U 主体厚度侧边（轻微 2.5D 立体感） -->
-  <path d="M222 126 L230 132 V276 C230 282 225 286 219 286 H85 L78 280" stroke="#86868B" stroke-width="1.8"/>
-
   <!-- 正方形 177x177mm 太阳能板外框 -->
-  <rect x="74" y="118" width="150" height="162" rx="10" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.6"/>
+  <rect x="74" y="122" width="152" height="162" rx="11" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.6"/>
   <!-- 太阳能板玻璃内框 -->
-  <rect x="82" y="126" width="134" height="146" rx="5" fill="#FBFBFD" stroke="#1D1D1F" stroke-width="1.6"/>
+  <rect x="83" y="131" width="134" height="144" rx="5" fill="#FBFBFD" stroke="#1D1D1F" stroke-width="1.6"/>
 
-  <!-- 2 列 x 6 行 单晶硅电池片网格（100% 还原官网实物 12 格太阳能片） -->
+  <!-- 2 列 x 6 行 单晶硅电池片网格 -->
   <g stroke="#86868B" stroke-width="1.15">
-    <!-- 垂直中线 -->
-    <line x1="149" y1="126" x2="149" y2="272"/>
-    <!-- 5 条水平分割线（分成 6 行） -->
-    <line x1="82" y1="150.3" x2="216" y2="150.3"/>
-    <line x1="82" y1="174.6" x2="216" y2="174.6"/>
-    <line x1="82" y1="199" x2="216" y2="199"/>
-    <line x1="82" y1="223.3" x2="216" y2="223.3"/>
-    <line x1="82" y1="247.6" x2="216" y2="247.6"/>
+    <line x1="150" y1="131" x2="150" y2="275"/>
+    <line x1="83" y1="155" x2="217" y2="155"/>
+    <line x1="83" y1="179" x2="217" y2="179"/>
+    <line x1="83" y1="203" x2="217" y2="203"/>
+    <line x1="83" y1="227" x2="217" y2="227"/>
+    <line x1="83" y1="251" x2="217" y2="251"/>
   </g>
 
   <!-- 极简玻璃高光斜线 -->
-  <line x1="94" y1="136" x2="112" y2="154" stroke="#D2D2D7" stroke-width="1.5"/>
-  <line x1="104" y1="136" x2="116" y2="148" stroke="#D2D2D7" stroke-width="1.2"/>
+  <line x1="94" y1="140" x2="112" y2="158" stroke="#D2D2D7" stroke-width="1.5"/>
+  <line x1="104" y1="140" x2="116" y2="152" stroke="#D2D2D7" stroke-width="1.2"/>
 
-  <!-- 底部 Type-C 接口与防水输出头 + 4 颗电量指示点 -->
-  <rect x="106" y="280" width="22" height="8" rx="3" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.8"/>
-  <rect x="140" y="280" width="18" height="13" rx="3" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.8"/>
-  <line x1="140" y1="286" x2="158" y2="286" stroke="#86868B" stroke-width="1.1"/>
-  <!-- 4 颗工作/电量指示灯徽标（第一颗品牌橙点亮） -->
-  <circle cx="176" cy="285" r="2.6" fill="#F58220" stroke="none"/>
-  <circle cx="185" cy="285" r="2.2" fill="#86868B" stroke="none"/>
-  <circle cx="193" cy="285" r="2.2" fill="#86868B" stroke="none"/>
-  <circle cx="201" cy="285" r="2.2" fill="#86868B" stroke="none"/>
+  <!-- 底部 Type-C 接口与防水输出头 + 4 颗指示灯 -->
+  <rect x="104" y="284" width="24" height="8" rx="3" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.8"/>
+  <rect x="141" y="284" width="18" height="13" rx="3" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1.8"/>
+  <line x1="141" y1="290" x2="159" y2="290" stroke="#86868B" stroke-width="1.1"/>
+  <circle cx="176" cy="289" r="2.6" fill="#F58220" stroke="none"/>
+  <circle cx="185" cy="289" r="2.2" fill="#86868B" stroke="none"/>
+  <circle cx="193" cy="289" r="2.2" fill="#86868B" stroke="none"/>
+  <circle cx="201" cy="289" r="2.2" fill="#86868B" stroke="none"/>
 </svg>
