@@ -806,7 +806,7 @@
             <span class="pill-proto">${p.protocolLabel}</span>
           </div>
           <div class="card-visual">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            <img src="${p.image}?v=2" alt="${p.name}" loading="lazy" />
           </div>
           <h3 class="card-name">${p.name}</h3>
           <p class="card-sub">${p.subtitle}</p>
@@ -843,7 +843,7 @@
 
       $("studio-chip").textContent = p.chip;
       $("studio-proto").textContent = p.protocolLabel;
-      $("studio-img").src = p.image;
+      $("studio-img").src = `${p.image}?v=2`;
       $("studio-img").alt = p.name;
       $("studio-title").textContent = p.name;
       $("studio-desc").textContent = p.description;
