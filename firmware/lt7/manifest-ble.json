@@ -1,0 +1,15 @@
+{
+  "name": "KEEPTEEN LT7 · MeshCore v1.17.1 (BLE + Buzzer + SOS)",
+  "version": "1.17.1-lt7-ble",
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "Heltec_V4.3_SOS_Buzzer_BLE_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- D5U 太阳能控制器外框 -->
+  <rect x="36" y="24" width="168" height="104" rx="14" stroke-width="2.2"/>
+  <rect x="46" y="34" width="148" height="84" rx="8" stroke-opacity="0.28"/>
+  <!-- 顶部 4 颗电量/心跳 LED 指示灯 -->
+  <circle cx="88" cy="54" r="4" fill="#F58220" stroke="#F58220"/>
+  <circle cx="108" cy="54" r="4" fill="#1D1D1F" fill-opacity="0.18"/>
+  <circle cx="128" cy="54" r="4" fill="#1D1D1F" fill-opacity="0.18"/>
+  <circle cx="148" cy="54" r="4" fill="#1D1D1F" fill-opacity="0.18"/>
+  <!-- 中央主控芯片 AI8H2K32U QFN32 示意 -->
+  <rect x="100" y="70" width="40" height="32" rx="4" stroke-width="1.8"/>
+  <text x="120" y="90" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="9" font-weight="600" fill="#1D1D1F" stroke="none">D5U</text>
+  <!-- SW1 电源自锁开关 & SW3 USB 下载键 -->
+  <rect x="60" y="76" width="22" height="14" rx="4" stroke-width="1.6"/>
+  <text x="71" y="102" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" fill="#6E6E73" stroke="none">SW1</text>
+  <circle cx="169" cy="83" r="7" stroke-width="1.6"/>
+  <circle cx="169" cy="83" r="2.5" fill="#0071E3" stroke="none"/>
+  <text x="169" y="102" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="8" fill="#6E6E73" stroke="none">SW3</text>
+  <!-- 底部 Type-C 接口 -->
+  <rect x="104" y="128" width="32" height="10" rx="4" stroke-width="2"/>
+  <line x1="112" y1="133" x2="128" y2="133" stroke-width="1.5"/>
+</svg>

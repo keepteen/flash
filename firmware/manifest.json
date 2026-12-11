@@ -1,42 +1,214 @@
 {
   "products": [
     {
-      "id": "d5u",
-      "name": "Keepteen D5U (D5L Gen 2)",
-      "chip": "AI8H2K32U (STC8H USB-HID)",
-      "protocol": "stc8-webhid",
-      "description": "Type-C native USB flashable battery controller with external 32.768 kHz RTC and ultra-low 92 µA standby power.",
-      "enterBootloader": {
-        "normal": "Connect the Type-C cable to your computer, then press and hold SW3 for 2 seconds until all 4 LEDs blink 3 times rapidly. Release SW3 — the device will appear as \"STC USB Writer (HID1)\".",
-        "recovery": "Disconnect battery power, press and hold SW3, then plug in the Type-C cable to enter factory ROM USB download mode."
-      },
-      "ispNotes": [
-        "MCU Model: AI8H2K32U",
-        "IRC Frequency: 6.000 MHz (dynamic trim)",
-        "UNCHECK \"Enable Low-Voltage Reset (LVD)\" to maintain 92 µA deep-sleep current",
-        "CHECK \"Use Reset Pin as I/O\" & UNCHECK \"Erase User EEPROM on next download\""
+      "id": "lt7",
+      "category": "mesh",
+      "name": "Keepteen LT7",
+      "subtitle": "Flagship LoRa / MeshCore Node",
+      "badge": "Flagship",
+      "chip": "ESP32-S3R2 · SX1262",
+      "protocol": "esp-web-tools",
+      "protocolLabel": "WebSerial Auto-Flash",
+      "image": "assets/lt7-line.svg",
+      "description": "High-power 28 dBm LoRa node built on Heltec V4.3 with 0.96\" OLED, SOS Morse buzzer, and 3.4V battery guard. Auto-enters bootloader over USB-C without pressing BOOT.",
+      "specs": [
+        { "label": "MCU", "value": "ESP32-S3R2 (240 MHz)" },
+        { "label": "Radio", "value": "SX1262 · 28 dBm" },
+        { "label": "Memory", "value": "16 MB Flash · 2 MB PSRAM" },
+        { "label": "Wireless", "value": "BLE 5.0 · Wi-Fi · LoRa" }
+      ],
+      "steps": [
+        {
+          "title": "Connect USB-C Data Cable",
+          "text": "Plug Keepteen LT7 into your computer using a USB-C cable that supports data transfer. No BOOT button press is needed."
+        },
+        {
+          "title": "Select MeshCore Role & Flash",
+          "text": "Choose BLE Companion (for phone app) or USB Serial Gateway, click Connect & Flash, and select the USB serial port."
+        }
       ],
       "firmwares": [
         {
-          "version": "V1.2",
-          "date": "2026-12-10",
+          "version": "MeshCore v1.17.1 · BLE Companion",
+          "date": "2026-09-07",
           "latest": true,
-          "file": "firmware/d5u/D5U_V1.2_20261210.hex",
-          "notes": "External 32.768 kHz RTC calibration (±1.73s/24h), 92 µA ultra-low standby, NTC charge/discharge protection, and SW3 2s hold battery-in USB upgrade."
+          "manifest": "firmware/lt7/manifest-ble.json",
+          "file": "firmware/lt7/Heltec_V4.3_SOS_Buzzer_BLE_merged.bin",
+          "notes": "Recommended for mobile app pairing via Bluetooth. Includes SOS Morse buzzer alert and 3.4V low-battery cutoff."
+        },
+        {
+          "version": "MeshCore v1.17.1 · USB Serial Gateway",
+          "date": "2026-09-07",
+          "latest": false,
+          "manifest": "firmware/lt7/manifest-usb.json",
+          "file": "firmware/lt7/Heltec_V4.3_SOS_Buzzer_USB_merged.bin",
+          "notes": "Dedicated USB Serial Gateway mode (115200 baud) for PC bridge, telemetry, and fixed station deployments."
         }
       ]
     },
     {
-      "id": "meshtastic",
-      "name": "Keepteen Meshtastic Series",
-      "chip": "LoRa / Meshtastic Hardware",
-      "protocol": "coming-soon",
-      "description": "Official Meshtastic firmware packages for Keepteen LoRa devices. Coming soon.",
-      "enterBootloader": {
-        "normal": "Connect your Keepteen LoRa device via USB-C and select the serial port when prompted.",
-        "recovery": "Hold the BOOT button while pressing RESET or plugging in USB-C."
-      },
-      "ispNotes": [],
+      "id": "lt1",
+      "category": "mesh",
+      "name": "Keepteen LT1",
+      "subtitle": "Ultra-Low-Power Solar LoRa Node",
+      "badge": "nRF52840",
+      "chip": "Nordic nRF52840 · SX1262",
+      "protocol": "nrf52-uf2",
+      "protocolLabel": "1200bps DFU · UF2",
+      "image": "assets/lt1-line.svg",
+      "description": "Solar-ready Meshtastic node powered by Nordic nRF52840 for multi-week battery autonomy. Trigger DFU bootloader right from Chrome or Edge and drag-and-drop the official UF2 image.",
+      "specs": [
+        { "label": "MCU", "value": "Nordic nRF52840 (ARM M4)" },
+        { "label": "Radio", "value": "SX1262 LoRa · BLE 5.4" },
+        { "label": "Memory", "value": "1 MB Flash · 256 KB RAM" },
+        { "label": "Flash Mode", "value": "USB UF2 Drive · 1200bps DFU" }
+      ],
+      "steps": [
+        {
+          "title": "Enter UF2 Bootloader",
+          "text": "Click \"Enter DFU Mode (1200 bps)\" below and choose LT1's COM port — or double-press the hardware RESET button. A USB drive will mount automatically."
+        },
+        {
+          "title": "Drag & Drop UF2 Firmware",
+          "text": "Download your preferred Meshtastic .uf2 file below and copy it into the mounted USB drive. LT1 will flash and reboot automatically in seconds."
+        }
+      ],
+      "firmwares": [
+        {
+          "version": "Meshtastic v2.7.26 · Standard",
+          "date": "2026-12-01",
+          "latest": true,
+          "file": "firmware/lt1/firmware-lt1-2.7.26.54e0d8d.uf2",
+          "notes": "Official Keepteen LT1 Meshtastic build (v2.7.26.54e0d8d) for standard hardware units."
+        },
+        {
+          "version": "Meshtastic v2.7.26 · LFXO Crystal",
+          "date": "2026-12-01",
+          "latest": false,
+          "file": "firmware/lt1/firmware-lt1_lfxo-2.7.26.54e0d8d.uf2",
+          "notes": "Official Keepteen LT1 build tuned for boards populated with external 32.768 kHz LFXO crystal."
+        }
+      ],
+      "repoUrl": "https://github.com/WangPaoPaoLab/LT1-Meshtastic"
+    },
+    {
+      "id": "d5u",
+      "category": "solar",
+      "name": "Keepteen D5U",
+      "subtitle": "D5L Gen 2 Solar Battery Controller",
+      "badge": "WebHID Verified",
+      "chip": "AI8H2K32U · Native USB-HID",
+      "protocol": "stc8-webhid",
+      "protocolLabel": "WebHID Direct Flash",
+      "image": "assets/d5u-line.svg",
+      "description": "Next-generation solar battery controller with external 32.768 kHz RTC (±1.73s/24h), 92 µA deep-sleep standby, dual NTC thermal protection, and battery-in Type-C firmware updates.",
+      "specs": [
+        { "label": "MCU", "value": "AI8H2K32U (STC8H USB-HID)" },
+        { "label": "Standby", "value": "92 µA Deep-Sleep (PD)" },
+        { "label": "Timing", "value": "External 32.768 kHz RTC" },
+        { "label": "Protection", "value": "Dual NTC Charge / Discharge" }
+      ],
+      "steps": [
+        {
+          "title": "Battery-In Update (Recommended)",
+          "text": "Plug in USB-C, press and hold SW3 for 2 seconds until all 4 LEDs blink 3 times rapidly, then release. The device appears as \"USB ISP / STC USB Writer\"."
+        },
+        {
+          "title": "Recovery / First-Time Flash",
+          "text": "Disconnect battery power, hold SW3, and plug in the USB-C cable to enter factory ROM USB download mode."
+        }
+      ],
+      "ispNotes": [
+        "MCU Model: AI8H2K32U (Chip ID 0x78A3)",
+        "IRC Frequency: 6.000 MHz (preserved automatically by WebHID)",
+        "UNCHECK \"Enable Low-Voltage Reset (LVD)\" to maintain 92 µA standby",
+        "CHECK \"Use Reset Pin as I/O\" & UNCHECK \"Erase User EEPROM\""
+      ],
+      "firmwares": [
+        {
+          "version": "D5U V1.2 · Official Release",
+          "date": "2026-12-10",
+          "latest": true,
+          "file": "firmware/d5u/D5U_V1.2_20261210.hex",
+          "notes": "Manual-calibrated 32.768 kHz RTC, 92 µA standby optimization, NTC thermal protection, and SW3 2s hold battery-in USB upgrade."
+        }
+      ]
+    },
+    {
+      "id": "meshmini",
+      "category": "mesh",
+      "name": "Keepteen MeshMini",
+      "subtitle": "Pocket-Sized LoRa Mesh Node",
+      "badge": "Ultra-Portable",
+      "chip": "HT-CT62 (ESP32-C3 · SX1262)",
+      "protocol": "meshmini-guide",
+      "protocolLabel": "WebSerial · ESP32-C3",
+      "image": "assets/mini-line.svg",
+      "description": "Ultra-compact pocket mesh transceiver built around the HT-CT62 (ESP32-C3 + SX1262) module. Designed for everyday off-grid carry with lanyard mount and 22 dBm LoRa output.",
+      "specs": [
+        { "label": "Module", "value": "HT-CT62 (ESP32-C3)" },
+        { "label": "Radio", "value": "SX1262 · 22 dBm LoRa" },
+        { "label": "Wireless", "value": "BLE 5.0 · Wi-Fi" },
+        { "label": "Interface", "value": "USB-C · Compact Stubby Antenna" }
+      ],
+      "steps": [
+        {
+          "title": "Enter Download Mode",
+          "text": "Connect MeshMini via USB-C. If the serial port is not detected automatically, hold the onboard BOOT button while plugging in the USB-C cable."
+        },
+        {
+          "title": "Flash Meshtastic or MeshCore",
+          "text": "Launch the official Meshtastic Web Flasher (select Heltec HT-CT62 / ESP32-C3) or MeshCore Web Flasher to install the latest firmware directly in Chrome or Edge."
+        }
+      ],
+      "externalFlashers": [
+        {
+          "label": "Open Meshtastic Web Flasher",
+          "url": "https://flasher.meshtastic.org/",
+          "primary": true
+        },
+        {
+          "label": "Open MeshCore Web Flasher",
+          "url": "https://flasher.meshcore.co.uk/",
+          "primary": false
+        }
+      ],
+      "firmwares": []
+    },
+    {
+      "id": "lt8",
+      "category": "mesh",
+      "name": "Keepteen LT8 Dongle",
+      "subtitle": "Plug-and-Play USB LoRa PC Dongle",
+      "badge": "Windows PC",
+      "chip": "USB LoRa Dongle · meshtasticd",
+      "protocol": "desktop-package",
+      "protocolLabel": "Desktop Installer",
+      "image": "assets/nrf-line.svg",
+      "description": "Turn any Windows 10/11 PC into a native Meshtastic LoRa station with zero soldering. Includes signed USB driver, pre-configured meshtasticd daemon, and desktop client.",
+      "specs": [
+        { "label": "Platform", "value": "Windows 10 / 11 (x64)" },
+        { "label": "Runtime", "value": "Native meshtasticd + Desktop" },
+        { "label": "Setup", "value": "3-Step Guided Installer" },
+        { "label": "Interface", "value": "Plug-and-Play USB-A / C" }
+      ],
+      "steps": [
+        {
+          "title": "Download Official Package",
+          "text": "Get the complete Plug-and-Play Meshtastic USB Dongle package from the official repository below."
+        },
+        {
+          "title": "Run 1-2-3 Setup Scripts",
+          "text": "Plug in your LT8 Dongle and run the numbered driver & service scripts in order to launch Meshtastic Desktop."
+        }
+      ],
+      "externalFlashers": [
+        {
+          "label": "Get LT8 Windows Package",
+          "url": "https://github.com/WangPaoPaoLab/meshtastic-usb-dongle",
+          "primary": true
+        }
+      ],
       "firmwares": []
     }
   ]
